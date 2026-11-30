@@ -31,6 +31,8 @@ class MyLinkedList {
   }
 
   addAtIndex(index, value) {}
+
+  deleteAtIndex(index){}
 }
 
 const result = new MyLinkedList();
@@ -39,4 +41,4 @@ result.addAtHead(6);
 result.addAtHead(7);
 result.addAtHead(8);
 console.log("first", result.get(1));
-console.log("result", result);
+// console.log("result", result);
