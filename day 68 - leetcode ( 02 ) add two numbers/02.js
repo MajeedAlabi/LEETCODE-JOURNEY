@@ -48,3 +48,53 @@ const addTwoNumbers = (l1, l2) => {
 
   return newNode;
 };
+
+// PLAN ( APPROACH TWO ) => two pointers + carry + dummy node
+// time complexity: O(max(n, m))
+// space complexity: O(1) auxiliary space, excluding the resulting linked list
+
+// step 1: create a dummy node to serve as the starting point of the result linked list
+// step 2: initialize current to the dummy node
+// step 3: initialize carry to 0
+// step 4: loop while l1 or l2 is not null, or carry is greater than 0
+// step 5: initialize sum with the current carry
+// step 6: if l1 is not null, add its current value to sum and move l1 to the next node
+// step 7: if l2 is not null, add its current value to sum and move l2 to the next node
+// step 8: calculate the new carry using Math.floor(sum / 10)
+// step 9: calculate the digit to store in the new node using sum % 10
+// step 10: create a new node with the calculated digit and attach it to current.next
+// step 11: move current forward to the newly created node
+// step 12: continue until both lists are exhausted and there is no remaining carry
+// step 13: return dummy.next as the head of the resulting linked list
+
+const addTwoNumbers = (l1, l2) => {
+  const dummy = { val: 0, next: null };
+
+  let current = dummy;
+  let carry = 0;
+
+  while (l1 !== null || l2 !== null || carry > 0) {
+    let sum = carry;
+
+    if (l1 !== null) {
+      sum += l1.val;
+      l1 = l1.next;
+    }
+
+    if (l2 !== null) {
+      sum += l2.val;
+      l2 = l2.next;
+    }
+
+    carry = Math.floor(sum / 10);
+
+    current.next = {
+      val: sum % 10,
+      next: null,
+    };
+
+    current = current.next;
+  }
+
+  return dummy.next;
+};
