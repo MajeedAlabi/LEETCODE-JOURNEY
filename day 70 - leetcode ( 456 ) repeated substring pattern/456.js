@@ -1,56 +1,42 @@
-// const repeatedSubstringPattern = (s) => {
-//   if (s.length % 2 === 1) {
-//     return false;
-//   }
+// PLAN ( APPROACH ONE ) => divider + substring comparison
+// time complexity: O(n²)
+// space complexity: O(n) for the reference substring
 
-//   let referenceLength = s.length;
-
-//   while (referenceLength > 0) {
-//     let midInt = referenceLength / 2;
-//     if (s.slice(0, midInt) === s.slice(midInt, referenceLength)) {
-//       return true;
-//     }
-//     referenceLength = midInt;
-//   }
-
-//   return false;
-// };
-
-// const repeatedSubstringPattern = (s) => {
-//   const store = new Map();
-
-//   for (let i = 0; i < s.length; i++) {
-//     if (store.has(s[i])) {
-//       const value = store.get(s[i]);
-//       store.set(s[i], value + 1);
-//     } else {
-//       store.set(s[i], 1);
-//     }
-//   }
-//   const result = [];
-//   for (const [char, val] of store) {
-//     result.push(val);
-//   }
-
-//   return result.every((x) => x === result[0]);
-// };
-
-// console.log("first", repeatedSubstringPattern("abcabcacabc"));
+// step 1: initialize divider to 2 because the substring must repeat at least twice
+// step 2: initialize result to false
+// step 3: use a while loop to test possible repetition counts from 2 up to the string length
+// step 4: check if the string length is evenly divisible by divider
+// step 5: if it is, calculate the size of each substring by dividing s.length by divider
+// step 6: extract the first substring using slice and store it as referenceChar
+// step 7: set result to true because we will assume the pattern is valid until a mismatch is found
+// step 8: loop through the remaining string in chunks using the substring length as the increment
+// step 9: compare each chunk against referenceChar
+// step 10: if a chunk does not match, set result to false and break out of the inner loop
+// step 11: increment divider to test the next possible repetition count
+// step 12: stop checking once a valid repeating pattern is found or all possible repetition counts have been tested
+// step 13: return result
 
 const repeatedSubstringPattern = (s) => {
-  let referenceLength = 1;
-  let referenceValue = s.slice(0, referenceLength);
+  let divider = 2;
   let result = false;
 
-  for (let i = referenceLength; i < s.length; i += referenceLength) {
-    if (referenceValue !== s.slice(i, i + referenceLength)) {
-      referenceLength++;
-      referenceValue = s.slice(0, referenceLength);
-      i = referenceLength;
+  while (divider <= s.length && !result) {
+    if (s.length % divider === 0) {
+      let sMidPoint = s.length / divider;
+      let referenceChar = s.slice(0, sMidPoint);
+
+      result = true;
+
+      for (let i = sMidPoint; i < s.length; i += sMidPoint) {
+        if (referenceChar !== s.slice(i, i + sMidPoint)) {
+          result = false;
+          break;
+        }
+      }
     }
+
+    divider++;
   }
 
-
-
-  return referenceLength !== s.length;
+  return result;
 };
